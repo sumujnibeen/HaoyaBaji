@@ -1,0 +1,81 @@
+
+HaoyaBaji
+
+### Windows + Git Bash  setup
+
+
+Step 1: Create virtual environment
+    py -3.12 -m venv .venv
+
+Step 2: Activate virtual environment
+    source .venv/Scripts/activate
+
+Step 3: Verify Python version
+    python --version
+
+Step 4: Upgrade pip if not updated
+    python -m pip install --upgrade pip
+
+Step 5: Install required libraries
+    python -m pip install mediapipe==1.0.1 opencv-python pyautogui PySide6 numpy
+
+Step 6: Create models directory to store Landmarkers model
+    mkdir -p models
+
+Step 7: Download Hand Landmarker model
+    curl -fL "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" \
+    -o models/hand_landmarker.task
+
+Step 8: Download Face Landmarker model
+    curl -fL "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" \
+    -o models/face_landmarker.task
+
+Step 9: Download Pose Landmarker model
+    curl -fL "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task" \
+    -o models/pose_landmarker_lite.task
+
+Step 10: Verify model files
+    ls -lh models/
+
+Step 11: Verify package installation
+  python -c 'import mediapipe as mp; import cv2; import pyautogui; import PySide6; import numpy; print("MediaPipe:", mp.__version__); print("OpenCV:", cv2.__version__); print("PySide6:", PySide6.__version__); print("Installation successful!")'
+
+
+
+
+
+Windows + PowerShell setup
+
+
+
+
+Step 1: Create virtual environment
+
+    py -3.12 -m venv .venv
+
+
+Step 2: Activate environment
+    
+    .venv\Scripts\Activate.ps1
+
+Step 3: Upgrade pip
+
+    python -m pip install --upgrade pip
+
+Step 5: Install packages
+
+    python -m pip install mediapipe==1.0.1 opencv-python pyautogui PySide6 numpy
+
+Step 6: Download models
+    New-Item -ItemType Directory -Force -Path "models" | Out-Null
+
+    $models = @{
+        "hand_landmarker.task" = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+        "face_landmarker.task" = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+        "pose_landmarker_lite.task" = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+    }
+
+
+
+
+python main.py

@@ -1,0 +1,14 @@
+* { font-family: "Segoe UI", "Arial"; font-size: 10pt; }
+QWidget { background: #EBF3FF; color: #15345D; }
+QMainWindow, QDialog { background: #EBF3FF; }
+QLabel#brand { color: #0A52BE; font-size: 23pt; font-weight: 700; }
+QLabel#logo { background: transparent; }
+QFrame#previewFrame { background: #CBE1FD; border: 1px solid #99CCFF; border-radius: 16px; }
+QLabel#preview { background: #CBE1FD; border-radius: 13px; color: #52749D; }
+QPushButton { background: transparent; border: 1px solid #B7D5FA; border-radius: 9px; padding: 9px 15px; color: #0A52BE; }
+QPushButton:hover { background: #CBE1FD; border-color: #66B3FF; }
+QPushButton:pressed { background: #99CCFF; }
+QPushButton:disabled { color: #8AA7CB; border-color: #D8E7FA; }
+QPushButton#primary { background: #157BFB; color: white; border: 1px solid #157BFB; font-weight: 600; padding: 11px 22px; }
+QPushButton#primary:hover { background: #0A52BE; border-color: #0A52BE; }
+QPushButton#primary:disabled { background: #99CCFF; color: white; border-color: #99CCFF; }
